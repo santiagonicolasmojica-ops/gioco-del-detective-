@@ -1,10 +1,10 @@
 // Un caso è solo dati. Per crearne un altro: copia questo file, cambia i testi,
 // aggiungi parole e disegni nuovi, e includilo in index.html.
 // cose: [parola, x, y, grandezza] nella scena 1000x620, dal fondo verso il davanti.
-const CASI = window.CASI || [];
 CASI.push({
   id: 'gatto',
   titolo: 'Il gatto smarrito',
+  copertina: 'gatto',
   storia: [
     { figura: 'nonna', testo: 'Nonna Pina è triste. Il suo gatto è sparito!' },
     { figura: 'cartello', testo: 'Il gatto si chiama Briciola. È arancione. Vive con la nonna da pochi giorni.' },
@@ -57,6 +57,9 @@ CASI.push({
   ],
   finale: {
     figura: 'famiglia',
+    titolo: 'Hai trovato Briciola!',
+    inizio: 'Ma c’è una sorpresa. Risolvi le ultime prove.',
+    nota: 'I piccoli di Briciola!',
     passi: [
       { tipo: 'scrivi', id: 'gattini', testo: 'Briciola non è da solo! Chi c’è con lui? Scrivi la parola.' },
       { tipo: 'ordina', frase: ['Briciola', 'è', 'una', 'mamma'], testo: 'Metti in ordine le parole e scopri il segreto.' },

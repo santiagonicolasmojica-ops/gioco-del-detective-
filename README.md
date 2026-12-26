@@ -11,6 +11,10 @@ Per ogni indizio: **leggo** la parola, **gioco** con un esercizio, **scrivo** la
 
 Esercizi: sillabe da ordinare, sillabe da contare battendo le mani, lettera iniziale, lettera mancante, gruppo SC, doppie, articoli, rime, frasi da completare e riordinare, conteggio, comprensione del testo.
 
+## Caso 2: La torta sparita
+
+Pasticceria, strada e sala delle feste: altri nove indizi e una sorpresa per Gino. In più: gruppo CH, plurali, contrari, vero o falso, piccole somme e sottrazioni.
+
 La **Palestra** propone 8 esercizi a sorpresa con tutte le parole del gioco.
 
 ## Opzioni
@@ -29,4 +33,4 @@ I progressi restano nel browser usato.
 - `js/esercizi.js`: i tipi di esercizio
 - `js/gioco.js`: schermate e progressi
 
-Per un nuovo caso copia il file in `casi/`, aggiungi parole e disegni e includilo in `index.html`. La copertina mostra per ora solo il primo caso: con il secondo servirà un menu di scelta.
+Per un nuovo caso copia il file in `casi/`, aggiungi parole e disegni e includilo in `index.html`. Comparirà da solo nel menu della copertina.

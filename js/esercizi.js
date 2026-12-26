@@ -83,17 +83,18 @@ function battimani(el, d, fine) {
 }
 
 // Dal nome dell'esercizio e dalla parola costruisce l'esercizio pronto.
+const figura = g => g.figura ? { figura: FIGURE[g.figura] } : {};   // un disegno diverso dall'oggetto
 const GIOCHI = {
   sillabe: id => [ordina, { testo: 'Metti in ordine le sillabe.', voce: `Metti in ordine le sillabe di: ${id}`, pezzi: PAROLE[id].sil, classe: 'larghe' }],
   iniziale: (id, g) => [scelta, { testo: 'Con quale lettera comincia?', voce: `Con quale lettera comincia ${id}?`, giusta: id[0], altre: g.altre || mescola([...'abcdfgilmnoprstvz'].filter(l => l !== id[0])).slice(0, 2) }],
   manca: id => { const i = 1 + (Math.random() * (id.length - 1) | 0); return [scelta, { testo: `Quale lettera manca? ${id.slice(0, i)}_${id.slice(i + 1)}`, voce: `Quale lettera manca nella parola ${id}?`, giusta: id[i], altre: mescola([...('aeiou'.includes(id[i]) ? 'aeiou' : 'bcdfglmnprstvz')].filter(l => l !== id[i])).slice(0, 2) }]; },
   battimani: id => [battimani, { testo: 'Di’ la parola e batti le mani: un colpo per ogni sillaba.', voce: `Di’ la parola ${id}. Batti un colpo per ogni sillaba.`, sil: PAROLE[id].sil }],
-  conta: (id, g) => [scelta, { testo: g.testo, numeri: true, giusta: g.quanti, altre: [g.quanti - 1, g.quanti + 1], aiuto: 'Conta ancora, piano piano.' }],
+  conta: (id, g) => [scelta, { testo: g.testo, numeri: true, giusta: g.quanti, altre: [g.quanti - 1, g.quanti + 1], ...figura(g), aiuto: 'Conta ancora, piano piano.' }],
   rima: (id, g) => [scelta, { testo: `Quale parola fa rima con ${id}?`, giusta: g.giusta, altre: g.altre, finale: `${id}, ${g.giusta}`, aiuto: 'Ascolta come finisce la parola.' }],
-  gruppo: (id, g) => [scelta, { testo: `Che cosa manca? __${id.slice(g.gruppo.length)}`, voce: `Come comincia la parola ${id}?`, giusta: g.gruppo, altre: g.altre }],
+  gruppo: (id, g) => [scelta, { testo: `Che cosa manca? ${id.replace(g.gruppo, '__')}`, voce: `Che cosa manca nella parola ${id}?`, giusta: g.gruppo, altre: g.altre }],
   doppie: (id, g) => [scelta, { testo: 'Quale parola è scritta bene?', voce: `Quale parola è scritta bene? ${id}`, giusta: id, altre: [g.sbagliata], aiuto: 'Ascolta: la lettera è forte, è doppia!' }],
   articolo: id => [scelta, { testo: `Quale va bene? … ${id}`, voce: `Quale va bene con ${id}?`, giusta: PAROLE[id].art, altre: mescola(['il', 'la', 'lo', "l'"].filter(a => a !== PAROLE[id].art)).slice(0, 2), finale: conArt(id) }],
-  frase: (id, g) => [scelta, { testo: g.testo, giusta: g.giusta, altre: g.altre, finale: g.testo.replace('…', g.giusta), figura: FIGURE[g.figura] }],
+  frase: (id, g) => [scelta, { testo: g.testo, giusta: g.giusta, altre: g.altre, finale: g.testo.includes('…') ? g.testo.replace('…', g.giusta) : g.giusta, ...figura(g) }],
 };
 function avvia(el, id, g, fine) { const [f, d] = GIOCHI[g.tipo](id, g); f(el, { figura: oggetto(id), ...d }, fine); }
 function scrivi(el, id, fine, testo) {

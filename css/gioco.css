@@ -21,9 +21,14 @@ nav{display:flex}
 
 .cop{position:relative;height:100%;min-height:560px;display:flex;align-items:center;padding:24px max(5vw,16px);overflow:hidden}
 .cop>svg{position:absolute;inset:0;width:100%;height:100%}
-.carta{position:relative;background:var(--carta);border-radius:26px;padding:26px;width:min(400px,100%);display:grid;gap:14px;box-shadow:0 10px 0 #0003}
+.carta{position:relative;background:var(--carta);border-radius:26px;padding:26px;width:min(430px,100%);display:grid;gap:14px;box-shadow:0 10px 0 #0003}
 .carta label{font-weight:700}
 .carta input{width:100%;min-height:52px;border:3px solid var(--fondo);border-radius:14px;padding:6px 14px;font-size:20px;background:#fff}
+
+h3{margin:6px 0 -4px;justify-self:start;font:700 22px/1.2 var(--tit)}
+.casi{display:grid;gap:12px}
+.casi button{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;text-align:left;background:var(--giallo);padding:8px 14px}
+.casi svg{width:72px}.casi span{font-size:16px;font-weight:400}.casi b{display:block;font:700 23px/1.15 var(--tit)}
 
 .storia{height:100%;display:grid;grid-template-rows:minmax(200px,1fr) auto;justify-items:center;gap:22px;padding:28px 16px max(28px,6vh)}
 .storia .ill{height:100%;min-height:0;display:grid;place-items:end center}
@@ -105,7 +110,7 @@ label:has(:checked){outline:3px solid var(--fondo)}
 @keyframes scuoti{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes dondola{25%{transform:rotate(-7deg) scale(1.15)}75%{transform:rotate(7deg) scale(1.15)}}
 @media(max-width:640px){
-  .cop{align-items:flex-start;padding-top:16px;min-height:700px}.cop>svg{top:auto;height:58%}.cop{background:#0f5257}
+  .cop{align-items:flex-start;padding-top:16px;min-height:820px}.cop>svg{top:auto;height:50%}.cop{background:#0f5257}
   .carta{padding:18px;gap:10px}
   .luogo{padding:10px}.banco{grid-template-columns:92px minmax(0,1fr)}.tasca{grid-column:1/-1;justify-content:center}
   .scena{border-width:4px;border-radius:16px}.nomeluogo{font-size:14px}
