@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il gioco del detective</title>
+<meta name="claude:search" content="Gioco educativo in italiano per bambini di 6 e 7 anni. Il bambino fa il detective: cerca gli indizi in tre luoghi illustrati, risolve esercizi su lettere, sillabe, articoli, rime e numeri, e scrive le parole degli oggetti trovati. Primo caso: il gatto smarrito. Comprende un taccuino e una palestra di esercizi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@700;900&display=swap">
+<link rel="stylesheet" href="css/gioco.css">
+</head>
+<body>
+<header>
+  <button id="casa" class="tit">Il gioco del detective</button>
+  <nav>
+    <button id="b-taccuino">Taccuino</button>
+    <button id="b-opzioni">Opzioni</button>
+  </nav>
+</header>
+<main id="schermo"></main>
+<dialog id="pannello" aria-label="Esercizio"><button id="chiudi" aria-label="Chiudi">✕</button><div id="dentro" tabindex="-1" autofocus></div></dialog>
+<div id="annuncio" class="sr" aria-live="polite"></div>
+<script src="js/disegni.js"></script>
+<script src="js/parole.js"></script>
+<script src="casi/01-gatto-smarrito.js"></script>
+<script src="js/suoni.js"></script>
+<script src="js/esercizi.js"></script>
+<script src="js/gioco.js"></script>
+</body>
+</html>
