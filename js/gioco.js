@@ -1,7 +1,8 @@
 {
 const $ = q => document.querySelector(q), schermo = $('#schermo'), dlg = $('#pannello'), dentro = $('#dentro'), CHIAVE = 'detective-1';
 const VUOTO = () => ({ stelle: {}, luogo: 0, passo: 0, risolto: false });
-window.S = { nome: '', livello: 2, maiuscolo: true, voce: true, vista: 'copertina', caso: 'gatto', casi: {} };
+window.S = { nome: '', livello: 2, maiuscolo: true, voce: true, vista: 'copertina', caso: 'gatto', casi: {}, libro: {} };
+const segna = (id, n) => { S.libro[id] = Math.max(S.libro[id] || 0, n); };   // il taccuino resta anche se il caso ricomincia
 const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch {} };
 const caso = () => CASI.find(c => c.id === S.caso) || CASI[0];
 const prog = () => S.casi[caso().id] ||= VUOTO();
@@ -84,7 +85,7 @@ function indizio(ind) {
     avvia($('#es'), id, ind.gioco, e1 => {
       dentro.innerHTML = passi(2);
       scrivi($('#es'), id, e2 => {
-        const n = stelle(e1 + e2); prog().stelle[id] = n; salva();
+        const n = stelle(e1 + e2); prog().stelle[id] = n; segna(id, n); salva();
         pagina(`<div class="fig">${oggetto(id)}</div><p class="parolona">${id}</p>${disegnaStelle(n)}<p class="dom">${ind.scopri}</p>`, 'Nel taccuino!', () => luogo().indizi.every(x => prog().stelle[x.id]) ? deduzione() : chiudi(), ind.scopri);
       });
     });
@@ -99,7 +100,7 @@ function provaFinale() {
   const f = caso().finale, p = prog(), x = f.passi[p.passo];
   if (!x) { p.risolto = true; vai('finale'); suono('festa'); return parla(f.testo); }
   dentro.innerHTML = '<div id="es"></div>'; apri();
-  const poi = err => { if (x.id) p.stelle[x.id] = stelle(err); p.passo++; salva(); provaFinale(); }, el = $('#es');
+  const poi = err => { if (x.id) { p.stelle[x.id] = stelle(err); segna(x.id, p.stelle[x.id]); } p.passo++; salva(); provaFinale(); }, el = $('#es');
   if (x.tipo === 'scrivi') scrivi(el, x.id, poi, x.testo);
   else if (x.tipo === 'ordina') ordina(el, { testo: x.testo, pezzi: x.frase, classe: 'frase', figura: FIGURE[f.figura], finale: x.frase.join(' ') }, poi);
   else { const [g, d] = GIOCHI.conta(null, x); g(el, { figura: FIGURE[f.figura], ...d }, poi); }
@@ -123,8 +124,8 @@ function palestra() {
 // ---------- taccuino e opzioni ----------
 function taccuino() {
   const parti = CASI.map(c => {
-    const p = S.casi[c.id], v = p ? Object.keys(p.stelle) : [], ind = c.luoghi.flatMap(l => l.indizi);
-    return v.length ? `<h3>${c.titolo}</h3><ul class="tac">${v.map(id => `<li>${oggetto(id)}<div><strong>${conArt(id)}</strong>${disegnaStelle(p.stelle[id])}<span>${ind.find(x => x.id === id)?.scopri || c.finale.nota}</span></div></li>`).join('')}</ul>` : '';
+    const ind = c.luoghi.flatMap(l => l.indizi), v = [...ind, ...c.finale.passi].map(x => x.id).filter(id => S.libro[id]);
+    return v.length ? `<h3>${c.titolo}</h3><ul class="tac">${v.map(id => `<li>${oggetto(id)}<div><strong>${conArt(id)}</strong>${disegnaStelle(S.libro[id])}<span>${ind.find(x => x.id === id)?.scopri || c.finale.nota}</span></div></li>`).join('')}</ul>` : '';
   }).join('');
   dentro.innerHTML = `<h2>Il taccuino</h2>${parti || '<p class="dom">Il taccuino è vuoto. Trova il primo indizio!</p>'}`; apri();
 }
@@ -147,6 +148,7 @@ addEventListener('keydown', e => {
 const inizia = d => {
   try { Object.assign(S, JSON.parse(localStorage.getItem(CHIAVE) || '{}')); } catch {}
   if (d?.S) Object.assign(S, d.S);
+  Object.values(S.casi).forEach(p => Object.entries(p.stelle).forEach(([id, n]) => segna(id, n)));
   if (!VISTE[S.vista] || !d?.S) S.vista = 'copertina';
   lettere(); mostra();
 };

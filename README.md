@@ -15,6 +15,10 @@ Esercizi: sillabe da ordinare, sillabe da contare battendo le mani, lettera iniz
 
 Pasticceria, strada e sala delle feste: altri nove indizi e una sorpresa per Gino. In più: gruppo CH, plurali, contrari, vero o falso, piccole somme e sottrazioni.
 
+## Caso 3: Il fantasma della scuola
+
+Aula, mensa e biblioteca: nove indizi per scoprire chi è il finto fantasma. Parole con i suoni più difficili (GN, SCI, GLI, QU, CCHI) e problemi con sottrazione e somma.
+
 La **Palestra** propone 8 esercizi a sorpresa con tutte le parole del gioco.
 
 ## Opzioni
