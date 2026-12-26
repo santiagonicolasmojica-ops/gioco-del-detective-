@@ -1,0 +1,65 @@
+CASI.push({
+  id: 'quadro',
+  titolo: 'Il quadro che ride',
+  copertina: 'ritratto',
+  storia: [
+    { figura: 'elio', testo: 'Elio è il custode del museo. Questa mattina è molto agitato!' },
+    { figura: 'dueritratti', testo: 'Il re Tibo, nel quadro, era sempre serio e scuro. Oggi invece ride! Come è possibile?' },
+    { figura: 'topo', testo: 'Un quadro che ride? Forse qualcuno gli ha raccontato una barzelletta. Indaghiamo!' },
+  ],
+  luoghi: [
+    {
+      id: 'quadri', nome: 'La sala dei quadri', sfondo: 'quadri',
+      cose: [['corona', 170, 345, 1.05], ['cornice', 235, 150, 1.35], ['sgabello', 865, 440, 1.5], ['vaso', 730, 480, 1.45], ['scopa', 345, 520, 1.35]],
+      indizi: [
+        { id: 'cornice', cerca: 'È dorata e sta intorno a un quadro. Qui è vuota. Che cos’è?', gioco: { tipo: 'sillabe' },
+          scopri: 'Anche questa cornice è pulita e brilla. Prima era piena di polvere!' },
+        { id: 'corona', cerca: 'Il re la porta sulla testa. Che cos’è?', gioco: { tipo: 'rima', giusta: 'poltrona', altre: ['regina', 'cappello'] },
+          scopri: 'Nessuno ha rubato la corona. Non cerchiamo un ladro!' },
+        { id: 'vaso', cerca: 'Dentro ci sono i fiori. Che cos’è?', gioco: { tipo: 'iniziale', altre: ['f', 'b'] },
+          scopri: 'Vicino al vaso ci sono gocce di acqua sporca. Vanno verso l’altra sala.' },
+      ],
+      domanda: { testo: 'La cornice brilla e c’è acqua sporca. Che cosa ha fatto qualcuno?', giusta: 'ha pulito', altre: ['ha dormito', 'ha cucinato'] },
+    },
+    {
+      id: 'dinosauri', nome: 'La sala dei dinosauri', sfondo: 'dinosauri',
+      cose: [['dinosauro', 480, 285, 3.1], ['cappello', 810, 480, 1.35], ['osso', 170, 480, 1.35], ['pennello', 260, 560, 1.05], ['scopa', 930, 510, 1.5]],
+      indizi: [
+        { id: 'dinosauro', cerca: 'Viveva tanto, tanto tempo fa. Era enorme! Che cos’è?', gioco: { tipo: 'battimani' },
+          scopri: 'Sotto il dinosauro c’è un’altra goccia sporca. Siamo sulla strada giusta!' },
+        { id: 'cappello', cerca: 'Lo metti in testa quando esci. Che cos’è?', gioco: { tipo: 'frase', testo: 'Gino mette in testa il …', giusta: 'cappello', altre: ['capello', 'cammello'] },
+          scopri: 'Dentro il cappello c’è un nome: Marta!' },
+        { id: 'pennello', cerca: 'Ha i peli morbidi. Il pittore lo usa per dipingere. Che cos’è?',
+          gioco: { tipo: 'identikit', testo: 'Elio ha visto una persona con gli occhiali e la sciarpa rossa. Non ha la barba. Chi è?',
+            volti: [PERSONE.marta, { ...PERSONE.marta, occhiali: '' }, { occhiali: '#23303a', barba: '#5a2f1c', abito: '#4aa35a', scuro: '#2f8047', sopra: PERSONE.marta.sopra }] },
+          scopri: 'Il pennello è pulito e asciutto. Nessuno ha dipinto sul quadro!' },
+      ],
+      domanda: { testo: 'Marta usa i pennelli e l’acqua. Dove lavora?', giusta: 'in laboratorio', altre: ['in spiaggia', 'in un forno'] },
+    },
+    {
+      id: 'laboratorio', nome: 'Il laboratorio', sfondo: 'laboratorio',
+      cose: [['fotografia', 345, 360, 1.15], ['tavolozza', 475, 385, .95], ['occhiali', 620, 398, 1.1], ['spugna', 490, 545, 1.25], ['sgabello', 130, 465, 1.6], ['secchio', 730, 550, 1.2]],
+      indizi: [
+        { id: 'occhiali', cerca: 'Li metti sul naso per vedere bene. Che cosa sono?', gioco: { tipo: 'articolo' },
+          scopri: 'Sono gli occhiali di Marta. Lei cura i quadri vecchi e rovinati!' },
+        { id: 'spugna', cerca: 'È morbida, piena di buchi, e beve l’acqua. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'gn', altre: ['n', 'gl'] },
+          scopri: 'La spugna è nera. Ha portato via tutto lo sporco dal quadro!' },
+        { id: 'fotografia', cerca: 'La fai con il telefono e la guardi quando vuoi. Che cos’è?', gioco: { tipo: 'frase', testo: 'Prima fai la fotografia, … la guardi.', giusta: 'poi', altre: ['ieri', 'sotto'] },
+          scopri: 'È una fotografia vecchissima del quadro. Il re rideva già!' },
+      ],
+      domanda: { testo: 'Perché prima il re sembrava serio?', giusta: 'era sporco', altre: ['era stanco', 'aveva fame'] },
+    },
+  ],
+  finale: {
+    figura: 'restauro',
+    titolo: 'Mistero svelato!',
+    inizio: 'Nessuno ha cambiato il quadro! Risolvi le ultime prove.',
+    nota: 'Era nascosto sotto lo sporco!',
+    passi: [
+      { tipo: 'scrivi', id: 'sorriso', testo: 'Che cosa c’era sotto lo sporco? Scrivi la parola.' },
+      { tipo: 'ordina', frase: ['Il', 're', 'rideva', 'sotto', 'la', 'polvere'], testo: 'Metti in ordine le parole e scopri il segreto.' },
+      { tipo: 'conta', quanti: 9, testo: 'Marta ha pulito il quadro per 4 giorni e poi per altri 5. Quanti giorni in tutto?' },
+    ],
+    testo: 'Marta è una restauratrice: ripara i quadri antichi. Ha tolto cento anni di polvere, e il sorriso del re è tornato. Adesso tutti nel museo sorridono con lui!',
+  },
+});

@@ -19,6 +19,16 @@ Pasticceria, strada e sala delle feste: altri nove indizi e una sorpresa per Gin
 
 Aula, mensa e biblioteca: nove indizi per scoprire chi è il finto fantasma. Parole con i suoni più difficili (GN, SCI, GLI, QU, CCHI) e problemi con sottrazione e somma.
 
+## Casi 4-10
+
+- **4: Il tesoro del pirata.** Spiaggia, nave e grotta. Si segue una mappa con le frecce.
+- **5: Il gallo senza voce.** Pollaio, stalla e prato delle pecore. Si riconosce un'ombra.
+- **6: Il quadro che ride.** Tre sale di un museo. Si fa un identikit.
+- **7: La valigia scambiata.** Stazione, treno e montagna. Si legge l'orologio.
+- **8: Il ladro di calzini.** Campeggio, bosco e tana. Si gioca a memoria.
+- **9: La luce sulla Luna.** Osservatorio, razzo e Luna. Si legge un codice segreto.
+- **10: Il castello misterioso.** Cortile, sala del trono e torre, con quattro indizi per luogo e quattro prove finali.
+
 La **Palestra** propone 8 esercizi a sorpresa con tutte le parole del gioco.
 
 ## Opzioni
@@ -33,7 +43,8 @@ I progressi restano nel browser usato.
 
 - `casi/`: un file per caso, solo testi e dati
 - `js/parole.js`: vocabolario con articoli e sillabe
-- `js/disegni.js`: disegni SVG
+- `js/disegni.js`: disegni SVG dei casi 1-3
+- `disegni/`: disegni dei casi 4-10, un file per caso (`00-comuni.js` ha persone e cieli)
 - `js/esercizi.js`: i tipi di esercizio
 - `js/gioco.js`: schermate e progressi
 

@@ -21,10 +21,10 @@ function vinto(dici, errori, fine, frase) {
   tasto = null; const b = uno(BRAVO); dici(b, 'si'); suono('ok'); parla(frase || b); dopo(() => fine(errori));
 }
 
-function scelta(el, d, fine) {
+function scelta(el, d, fine) {                      // le risposte sono testi, numeri o disegni { html, nome }
   const [area, dici] = telaio(el, d); let err = 0;
   const opz = d.numeri ? d.altre.concat(d.giusta).sort((a, b) => a - b) : mescola([d.giusta, ...d.altre]);
-  area.innerHTML = `<div class="opz">${opz.map(o => `<button>${sicuro(o)}</button>`).join('')}</div>`;
+  area.innerHTML = `<div class="opz ${opz[0].html ? 'figure' : ''}">${opz.map(o => o.html ? `<button aria-label="${sicuro(o.nome)}">${o.html}</button>` : `<button>${sicuro(o)}</button>`).join('')}</div>`;
   const bb = [...area.querySelectorAll('button')];
   bb.forEach((b, i) => b.onclick = () => {
     if (opz[i] === d.giusta) { bb.forEach(x => x.disabled = true); b.classList.add('giusto'); vinto(dici, err, fine, d.finale); }
@@ -33,21 +33,21 @@ function scelta(el, d, fine) {
 }
 
 function ordina(el, d, fine) {                      // pezzi: lettere, sillabe o parole
-  const [area, dici] = telaio(el, d), p = d.pezzi; let pos = 0, err = 0, fila = 0, mix;
-  do mix = mescola(p.map((_, i) => i)); while (p.length > 1 && mix.every((x, i) => p[x] === p[i]));
-  area.innerHTML = `<div class="caselle ${d.classe || ''}">${p.map(x => `<span>${d.modello ? `<i>${sicuro(x)}</i>` : ''}</span>`).join('')}</div><div class="tessere ${d.classe || ''}">${mix.map(i => `<button>${sicuro(p[i])}</button>`).join('')}</div><button class="aiuto">Aiuto</button>`;
+  const [area, dici] = telaio(el, d), p = d.pezzi, t = [...p, ...(d.extra || [])]; let pos = 0, err = 0, fila = 0, mix;
+  do mix = mescola(t.map((_, i) => i)); while (p.length > 1 && p.every((x, i) => t[mix[i]] === x));
+  area.innerHTML = `${d.sopra || ''}<div class="caselle ${d.classe || ''}">${p.map(x => `<span>${d.modello ? `<i>${sicuro(x)}</i>` : ''}</span>`).join('')}</div><div class="tessere ${d.classe || ''}">${mix.map(i => `<button>${sicuro(t[i])}</button>`).join('')}</div><button class="aiuto">Aiuto</button>`;
   const cas = area.querySelectorAll('.caselle span'), tes = [...area.querySelectorAll('.tessere button')];
-  const giusta = () => tes.find((b, i) => !b.disabled && p[mix[i]] === p[pos]);
+  const giusta = () => tes.find((b, i) => !b.disabled && t[mix[i]] === p[pos]);
   const mira = () => cas.forEach((c, i) => c.classList.toggle('qui', i === pos)); mira();
   tes.forEach((b, i) => b.onclick = () => {
     if (pos >= p.length) return;
-    if (p[mix[i]] === p[pos]) {
+    if (t[mix[i]] === p[pos]) {
       cas[pos].textContent = p[pos]; cas[pos].classList.add('ok'); b.disabled = true; tes.forEach(x => x.classList.remove('lampo')); pos++; fila = 0; mira(); dici('');
       if (pos === p.length) { area.querySelector('.aiuto').disabled = true; vinto(dici, err, fine, d.finale); } else suono('tic');
     } else { err++; scuoti(b); suono('no'); dici('Quasi! Prova con un’altra.'); if (++fila > 1) giusta().classList.add('lampo'); }
   });
   area.querySelector('.aiuto').onclick = () => { err++; giusta()?.classList.add('lampo'); };
-  if (p.every(x => x.length === 1)) tasto = k => tes.find((b, i) => !b.disabled && p[mix[i]] === k)?.click();
+  if (p.every(x => x.length === 1)) tasto = k => tes.find((b, i) => !b.disabled && t[mix[i]] === k)?.click();
 }
 
 function tastiera(el, d, fine) {                    // livello difficile: scrivo da solo
@@ -82,6 +82,46 @@ function battimani(el, d, fine) {
   mostra();
 }
 
+// Memoria: guardo gli oggetti, poi uno sparisce.
+function memoria(el, d, fine) {
+  const guarda = err => {
+    const [area] = telaio(el, { testo: 'Guarda bene. Poi un oggetto sparisce!' });
+    area.innerHTML = `<div class="vassoio">${d.cose.map(id => `<span>${oggetto(id)}</span>`).join('')}</div><button class="vai pronto">Pronto!</button>`;
+    area.querySelector('.pronto').onclick = () => { suono('tic'); chiedi(err); };
+  };
+  const chiedi = err => {
+    scelta(el, { testo: 'Che cosa manca?', giusta: d.manca, altre: d.altre, finale: d.manca.nome, aiuto: 'Non è questo. Puoi guardare ancora!' }, e => fine(err + e));
+    const area = el.querySelector('.area');
+    area.insertAdjacentHTML('afterbegin', `<div class="vassoio">${d.cose.map(id => `<span>${id === d.manca.nome ? '<b>?</b>' : oggetto(id)}</span>`).join('')}</div>`);
+    area.insertAdjacentHTML('beforeend', '<button class="ancora">Guarda ancora</button>');
+    area.querySelector('.ancora').onclick = () => { turno++; guarda(err + 1); };
+  };
+  guarda(0);
+}
+
+// Percorso: seguo le frecce sulla mappa e tocco la casella d'arrivo.
+const VERSI = { d: [1, 0, 'destra', 0], g: [0, 1, 'giù', 90], s: [-1, 0, 'sinistra', 180], u: [0, -1, 'su', 270] };
+const freccina = v => `<svg viewBox="0 0 24 24" role="img" aria-label="${VERSI[v][2]}"><path transform="rotate(${VERSI[v][3]} 12 12)" d="M3 9h9V4l9 8-9 8v-5H3z" fill="currentColor"/></svg>`;
+function percorso(el, d, fine) {
+  const [area, dici] = telaio(el, d), [cc, rr] = d.griglia; let [x, y] = d.via, err = 0;
+  const strada = [d.via.join()]; for (const v of d.passi) { x += VERSI[v][0]; y += VERSI[v][1]; strada.push([x, y].join()); }
+  const arrivo = strada.at(-1);
+  area.innerHTML = `<div class="frecce">${[...d.passi].map(freccina).join('')}</div><div class="griglia" style="grid-template-columns:repeat(${cc},minmax(0,1fr))">${[...Array(cc * rr)].map((_, i) => { const k = [i % cc, i / cc | 0].join(), via = k === strada[0], id = via ? d.segno : d.cose[k]; return `<button data-k="${k}" class="${via ? 'via' : ''}" aria-label="${via ? 'partenza' : `riga ${(i / cc | 0) + 1}, colonna ${i % cc + 1}${id ? `: ${id}` : ''}`}">${id ? svg(D[id]) : ''}</button>`; }).join('')}</div>`;
+  const bb = [...area.querySelectorAll('.griglia button')], cella = k => bb.find(b => b.dataset.k === k);
+  bb.forEach(b => b.onclick = () => {
+    if (b.dataset.k === arrivo) { bb.forEach(q => q.disabled = true); strada.forEach(k => cella(k).classList.add('strada')); b.classList.add('giusto'); return vinto(dici, err, fine, d.finale); }
+    err++; suono('no'); scuoti(b); dici('Riparti da Gino e segui una freccia alla volta.');
+    if (err > 1) { strada.slice(0, -1).forEach(k => cella(k).classList.add('strada')); cella(arrivo).classList.add('lampo'); }
+  });
+}
+const orologioA = h => ({ nome: `orologio con la lancetta corta sul ${h}`, html: `<svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="54" fill="#fff" stroke="#c23b3b" stroke-width="8"/>${[...Array(12)].map((_, i) => { const a = (i + 1) * Math.PI / 6; return `<text x="${(Math.sin(a) * 39).toFixed(1)}" y="${(-Math.cos(a) * 39 + 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="#23303a">${i + 1}</text>`; }).join('')}<path d="M0 0V-29" stroke="#2f86c2" stroke-width="5" stroke-linecap="round"/><path d="M0 0V-19" stroke="#23303a" stroke-width="8" stroke-linecap="round" transform="rotate(${h * 30})"/><circle r="5" fill="#23303a"/></svg>` });
+const disegno = (id, classe = '') => ({ nome: id, html: `<span class="${classe}">${svg(D[id])}</span>` });
+const SIMBOLI = ['stella', 'mela', 'chiave', 'pesce', 'sole', 'fungo', 'campana', 'foglia'];
+function codice(parola, extra) {                    // ogni disegno vale una lettera
+  const lettere = [...new Set([...parola, ...extra])].sort(), simbolo = l => svg(D[SIMBOLI[lettere.indexOf(l)]]);
+  return `<div class="chiave">${lettere.map(l => `<span>${simbolo(l)}<b>${l}</b></span>`).join('')}</div><div class="segreto">${[...parola].map(l => `<span>${simbolo(l)}</span>`).join('')}</div>`;
+}
+
 // Dal nome dell'esercizio e dalla parola costruisce l'esercizio pronto.
 const figura = g => g.figura ? { figura: FIGURE[g.figura] } : {};   // un disegno diverso dall'oggetto
 const GIOCHI = {
@@ -94,7 +134,13 @@ const GIOCHI = {
   gruppo: (id, g) => [scelta, { testo: `Che cosa manca? ${id.replace(g.gruppo, '__')}`, voce: `Che cosa manca nella parola ${id}?`, giusta: g.gruppo, altre: g.altre }],
   doppie: (id, g) => [scelta, { testo: 'Quale parola è scritta bene?', voce: `Quale parola è scritta bene? ${id}`, giusta: id, altre: [g.sbagliata], aiuto: 'Ascolta: la lettera è forte, è doppia!' }],
   articolo: id => [scelta, { testo: `Quale va bene? … ${id}`, voce: `Quale va bene con ${id}?`, giusta: PAROLE[id].art, altre: mescola(['il', 'la', 'lo', "l'"].filter(a => a !== PAROLE[id].art)).slice(0, 2), finale: conArt(id) }],
-  frase: (id, g) => [scelta, { testo: g.testo, giusta: g.giusta, altre: g.altre, finale: g.testo.includes('…') ? g.testo.replace('…', g.giusta) : g.giusta, ...figura(g) }],
+  ombra: (id, g) => { const o = (x, i) => ({ ...disegno(x, 'ombra'), nome: `ombra ${i}` }); return [scelta, { testo: 'Qual è la sua ombra?', voce: `Qual è l’ombra giusta? ${conArt(id)}`, giusta: o(id, 1), altre: g.altre.map((x, i) => o(x, i + 2)), aiuto: 'Guarda bene la forma.' }]; },
+  memoria: (id, g) => { const m = disegno(g.manca); return [memoria, { cose: g.cose, manca: m, altre: g.altre.map(x => disegno(x)) }]; },
+  orologio: (id, g) => [scelta, { testo: g.testo, giusta: orologioA(g.ora), altre: g.altre.map(orologioA), figura: '', aiuto: 'La lancetta corta e nera indica l’ora.' }],
+  identikit: (id, g) => { const v = (o, i) => ({ nome: `persona ${i + 1}`, html: faccia(o) }); return [scelta, { testo: g.testo, giusta: v(g.volti[0], 0), altre: g.volti.slice(1).map((o, i) => v(o, i + 1)), figura: '', aiuto: 'Rileggi piano: controlla ogni particolare.' }]; },
+  percorso: (id, g) => [percorso, { testo: 'Parti da Gino e segui le frecce. Dove arrivi?', figura: '', segno: 'gino', cose: {}, ...g }],
+  codice: (id, g) => [ordina, { testo: g.testo || 'Ogni disegno è una lettera. Leggi il messaggio segreto!', figura: '', sopra: codice(g.parola, g.extra || []), pezzi: [...g.parola], extra: g.extra, finale: g.parola }],
+  frase: (id, g) => [scelta, { testo: g.testo, numeri: typeof g.giusta === 'number', giusta: g.giusta, altre: g.altre, finale: g.testo.includes('…') ? g.testo.replace('…', g.giusta) : g.giusta, ...figura(g) }],
 };
 function avvia(el, id, g, fine) { const [f, d] = GIOCHI[g.tipo](id, g); f(el, { figura: oggetto(id), ...d }, fine); }
 function scrivi(el, id, fine, testo) {

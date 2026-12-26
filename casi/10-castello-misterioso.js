@@ -1,0 +1,75 @@
+// L'ultimo caso: quattro indizi per luogo e quattro prove finali.
+CASI.push({
+  id: 'castello',
+  titolo: 'Il castello misterioso',
+  copertina: 'castello',
+  gino: 'senzalente',                             // in questo caso Gino non ha la lente
+  storia: [
+    { figura: 'senzalente', testo: 'Aiuto! La mia lente è sparita! Senza la lente, come faccio a fare il detective?' },
+    { figura: 'castellone', testo: 'Per terra ci sono tante piccole scintille. Portano al vecchio castello sulla collina.' },
+    { figura: 'olga', testo: 'La regina Olga ci apre la porta: «Ogni notte, dalla torre, sento uno strano etciù!»' },
+    { figura: 'senzalente', testo: 'È il caso più difficile di tutti. Ma noi due siamo una squadra. Andiamo!' },
+  ],
+  luoghi: [
+    {
+      id: 'cortile', nome: 'Il cortile', sfondo: 'cortile',
+      cose: [['scudo', 285, 340, .95], ['pozzo', 145, 480, 1.65], ['cespuglio', 850, 490, 1.75], ['freccia', 670, 450, 1.25], ['secchio', 300, 540, 1], ['palla', 610, 585, .6]],
+      indizi: [
+        { id: 'scudo', cerca: 'Il cavaliere lo usa per difendersi. Che cos’è?', gioco: { tipo: 'articolo' },
+          scopri: 'Lo scudo è tutto nero di fumo. Che cosa lo ha bruciato?' },
+        { id: 'pozzo', cerca: 'È profondo. In fondo c’è l’acqua. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'pozo' },
+          scopri: 'Il pozzo è quasi vuoto. Qualcuno aveva molta sete!' },
+        { id: 'cespuglio', cerca: 'È verde e basso, pieno di foglie. Che cos’è?', gioco: { tipo: 'sillabe' },
+          scopri: 'Il cespuglio è bruciacchiato e fa ancora un po’ di fumo.' },
+        { id: 'freccia', cerca: 'Ti indica la strada giusta. Che cos’è?',
+          gioco: { tipo: 'percorso', griglia: [5, 4], via: [0, 3], passi: 'duuddu', cose: { '3,0': 'castello', '3,2': 'pozzo', '4,1': 'corona', '0,1': 'cespuglio', '2,3': 'scudo', '4,3': 'fiore' } },
+          scopri: 'La freccia porta dentro il castello.' },
+      ],
+      domanda: { testo: 'Fumo, foglie bruciate e tanta sete. Che cosa fa il ladro misterioso?', giusta: 'sputa fuoco', altre: ['fa la neve', 'suona il piano'] },
+    },
+    {
+      id: 'trono', nome: 'La sala del trono', sfondo: 'trono',
+      cose: [['trono', 500, 375, 1.8], ['armatura', 235, 420, 1.9], ['specchio', 775, 415, 1.65], ['tappeto', 500, 555, 1.9], ['spada', 905, 470, 1.35], ['candela', 75, 480, 1.3]],
+      indizi: [
+        { id: 'trono', cerca: 'È la sedia della regina. Che cos’è?',
+          gioco: { tipo: 'memoria', cose: ['corona', 'spada', 'scudo', 'trono'], manca: 'spada', altre: ['chiave', 'pennello'] },
+          scopri: 'Sul trono qualcuno ha lasciato delle briciole di biscotto.' },
+        { id: 'armatura', cerca: 'È un vestito di ferro. Il cavaliere la indossa. Che cos’è?', gioco: { tipo: 'battimani' },
+          scopri: 'Sull’armatura ci sono tre graffi. Il ladro ha le unghie lunghe!' },
+        { id: 'tappeto', cerca: 'Sta sul pavimento e ci cammini sopra. Che cos’è?', gioco: { tipo: 'frase', testo: 'Il contrario di sopra è …', giusta: 'sotto', altre: ['dentro', 'dopo'] },
+          scopri: 'Sul tappeto è passata una coda lunga e pesante!' },
+        { id: 'specchio', cerca: 'Ci guardi dentro e vedi la tua faccia. Che cos’è?', gioco: { tipo: 'codice', parola: 'torre', extra: ['a'], testo: 'Sullo specchio c’è un messaggio segreto. Leggilo!' },
+          scopri: 'Il messaggio segreto dice: torre!' },
+      ],
+      domanda: { testo: 'Il messaggio dice dove andare. Dove si nasconde il ladro?', giusta: 'nella torre', altre: ['nel pozzo', 'in cantina'] },
+    },
+    {
+      id: 'torre', nome: 'La torre', sfondo: 'torre',
+      cose: [['lanterna', 90, 385, 1.4], ['cuscino', 300, 500, 1.2], ['fumetto', 440, 540, 1.15], ['lente', 590, 545, 1.1], ['squama', 735, 550, 1.1], ['fazzoletto', 185, 555, 1.15], ['mappamondo', 690, 338, .85]],
+      indizi: [
+        { id: 'squama', cerca: 'I pesci e i serpenti ne hanno tante. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'qu', altre: ['cu', 'q'] },
+          scopri: 'È una squama verde, grande e lucida. Non è di un pesce!' },
+        { id: 'fazzoletto', cerca: 'Lo usi per soffiarti il naso. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'fazoletto' },
+          scopri: 'Il fazzoletto è bruciato. Quando il ladro fa etciù, escono le scintille!' },
+        { id: 'fumetto', cerca: 'È un giornalino con tanti disegni. Che cos’è?', gioco: { tipo: 'frase', testo: 'Nel fumetto le lettere piccole si leggono con …', giusta: 'gli occhi', altre: ['il naso', 'i piedi'] },
+          scopri: 'Il fumetto è aperto. Le lettere sono piccole piccole!' },
+        { id: 'lente', cerca: 'Fa vedere grandi le cose piccole. È di Gino! Che cos’è?', gioco: { tipo: 'ombra', altre: ['specchio', 'chiave'] },
+          scopri: 'Evviva, la lente di Gino! Il ladro la usava per leggere.' },
+      ],
+      domanda: { testo: 'Ha le squame verdi, la coda lunga e sputa fuoco. Chi è?', giusta: 'un drago', altre: ['un gatto', 'un coniglio'] },
+    },
+  ],
+  finale: {
+    figura: 'lettura',
+    titolo: 'Hai trovato il ladro!',
+    inizio: 'Dietro la tenda spunta una coda… Risolvi le ultime quattro prove.',
+    nota: 'Voleva solo leggere!',
+    passi: [
+      { tipo: 'scrivi', id: 'drago', testo: 'Chi si nascondeva nella torre? Scrivi la parola.' },
+      { tipo: 'ordina', frase: ['Il', 'drago', 'voleva', 'leggere', 'un', 'libro'], testo: 'Metti in ordine le parole e scopri il segreto.' },
+      { tipo: 'conta', quanti: 10, testo: 'I casi del detective erano 9. Con questo, quanti sono?' },
+      { tipo: 'codice', parola: 'grazie', testo: 'Il draghetto ti ha scritto un biglietto. Che cosa dice?' },
+    ],
+    testo: 'Il draghetto Scintilla non vedeva bene le lettere piccole. Ora ha un paio di occhiali, e ogni sera legge una storia con gli amici. Sei un vero grande detective!',
+  },
+});

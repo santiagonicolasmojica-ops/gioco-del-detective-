@@ -1,0 +1,68 @@
+CASI.push({
+  id: 'pirata',
+  titolo: 'Il tesoro del pirata',
+  copertina: 'mappa',
+  storia: [
+    { figura: 'nilo', testo: 'Nilo, il pescatore, ci chiama. Ha trovato una cosa strana nel mare!' },
+    { figura: 'messaggio', testo: 'È una bottiglia. Dentro c’è la mappa di un vecchio pirata. C’è un tesoro nascosto!' },
+    { figura: 'topo', testo: 'Un tesoro? Spero che sia una montagna di formaggio! Partiamo subito.' },
+  ],
+  luoghi: [
+    {
+      id: 'spiaggia', nome: 'La spiaggia', sfondo: 'spiaggia',
+      cose: [['ombrellone', 130, 385, 2.7], ['secchio', 270, 510, 1.05], ['paletta', 380, 545, 1.05], ['conchiglia', 520, 480, 1.05],
+             ['granchio', 690, 545, 1.35], ['bottiglia', 895, 520, 1.25]],
+      indizi: [
+        { id: 'bottiglia', cerca: 'È di vetro. Dentro c’era la mappa. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'botiglia' },
+          scopri: 'Sulla bottiglia c’è il disegno di una vecchia nave.' },
+        { id: 'conchiglia', cerca: 'Sta sulla sabbia. Se la avvicini all’orecchio, senti il mare. Che cos’è?', gioco: { tipo: 'sillabe' },
+          scopri: 'Vicino alla conchiglia c’è una piuma colorata. Sulla nave vive un uccello!' },
+        { id: 'granchio', cerca: 'Ha due pinze e cammina di lato. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'ch', altre: ['c', 'gh'] },
+          scopri: 'Il granchio corre verso la vecchia nave. Seguiamolo!' },
+      ],
+      domanda: { testo: 'Tutti gli indizi portano nello stesso posto. Dove andiamo?', giusta: 'sulla nave', altre: ['in montagna', 'a scuola'] },
+    },
+    {
+      id: 'nave', nome: 'La vecchia nave', sfondo: 'nave',
+      cose: [['bandiera', 330, 135, 1.6], ['timone', 805, 340, 1.75], ['pappagallo', 595, 425, 1.55], ['botte', 110, 465, 1.75],
+             ['corda', 290, 560, 1.2], ['secchio', 440, 540, 1.1]],
+      indizi: [
+        { id: 'bandiera', cerca: 'Sta in alto. Il vento la muove. Che cos’è?', gioco: { tipo: 'battimani' },
+          scopri: 'Sulla bandiera non c’è un teschio: c’è una tartaruga. Che pirata strano!' },
+        { id: 'timone', cerca: 'È una ruota di legno. Serve per guidare la nave. Che cos’è?', gioco: { tipo: 'rima', giusta: 'limone', altre: ['tavolo', 'mare'] },
+          scopri: 'Il timone è girato verso la grotta.' },
+        { id: 'pappagallo', cerca: 'Ha le piume colorate e ripete le parole. Che cos’è?',
+          gioco: { tipo: 'frase', testo: 'Il pappagallo ha due …', giusta: 'ali', altre: ['ruote', 'maniche'] },
+          scopri: 'Il pappagallo ripete: «Nella grotta! Cric crac! Cric crac!»' },
+      ],
+      domanda: { testo: 'Il timone e il pappagallo dicono la stessa cosa. Dov’è il tesoro?', giusta: 'nella grotta', altre: ['nel cielo', 'al mercato'] },
+    },
+    {
+      id: 'grotta', nome: 'La grotta', sfondo: 'grotta',
+      cose: [['pipistrello', 420, 175, 1.15], ['baule', 200, 440, 2.1], ['pala', 480, 460, 1.7], ['mappa', 380, 565, 1.1],
+             ['lanterna', 60, 540, 1.1], ['corda', 870, 550, 1.2]],
+      indizi: [
+        { id: 'mappa', cerca: 'È un foglio con la strada disegnata. Che cos’è?',
+          gioco: { tipo: 'percorso', griglia: [5, 4], via: [0, 0], passi: 'ddggdg', cose: { '3,0': 'palla', '4,1': 'conchiglia', '1,2': 'botte', '0,3': 'granchio', '3,3': 'baule', '4,3': 'bandiera' } },
+          scopri: 'La X della mappa è proprio qui, nella grotta!' },
+        { id: 'baule', cerca: 'È grande, di legno, e ha un coperchio. Che cos’è?', gioco: { tipo: 'articolo' },
+          scopri: 'Il baule è vuoto! C’è solo un biglietto: «Il mio tesoro è vivo».' },
+        { id: 'pala', cerca: 'La usi per fare una buca. Che cos’è?', gioco: { tipo: 'frase', testo: 'La pala serve per …', giusta: 'scavare', altre: ['dormire', 'cantare'] },
+          scopri: 'Vicino alla pala c’è una buca. Dalla sabbia arriva un rumore: cric crac!' },
+      ],
+      domanda: { testo: 'Il tesoro è vivo e fa cric crac. Che cosa c’è nella buca?', giusta: 'le uova', altre: ['le monete', 'le scarpe'] },
+    },
+  ],
+  finale: {
+    figura: 'tartarughe',
+    titolo: 'Ecco il tesoro!',
+    inizio: 'Le uova si aprono! Risolvi le ultime prove.',
+    nota: 'Il tesoro era vivo!',
+    passi: [
+      { tipo: 'scrivi', id: 'tartaruga', testo: 'Chi esce dalle uova? Scrivi la parola.' },
+      { tipo: 'ordina', frase: ['Le', 'tartarughe', 'corrono', 'verso', 'il', 'mare'], testo: 'Metti in ordine le parole e scopri il segreto.' },
+      { tipo: 'conta', quanti: 8, testo: 'Dalla buca escono 5 tartarughe. Poi ne escono altre 3. Quante sono in tutto?' },
+    ],
+    testo: 'Il pirata amava gli animali. Il suo tesoro era la spiaggia dove nascono le tartarughe! Ora Nilo la protegge, e tutte le piccole arrivano al mare.',
+  },
+});
