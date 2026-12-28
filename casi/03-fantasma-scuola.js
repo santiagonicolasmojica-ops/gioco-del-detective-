@@ -38,7 +38,7 @@ CASI.push({
     },
     {
       id: 'biblioteca', nome: 'La biblioteca', sfondo: 'biblioteca',
-      cose: [['lampada', 80, 385, 2.4], ['mappamondo', 718, 112, 1.05], ['poltrona', 270, 400, 2.3], ['ombrello', 790, 426, 2.1], ['lenzuolo', 530, 460, 1.7], ['cuscino', 355, 565, 1.05], ['libro', 660, 575, 1]],
+      cose: [['lampada', 82, 334, 1.6], ['mappamondo', 718, 112, 1.05], ['poltrona', 270, 400, 2.3], ['ombrello', 790, 426, 2.1], ['lenzuolo', 530, 460, 1.7], ['cuscino', 355, 565, 1.05], ['libro', 660, 575, 1]],
       indizi: [
         { id: 'lenzuolo', cerca: 'È bianco e grande. Sta sul letto. Che cos’è?',
           gioco: { tipo: 'frase', testo: 'Il lenzuolo è bianco come …', giusta: 'la neve', altre: ['il carbone', 'il prato'] },

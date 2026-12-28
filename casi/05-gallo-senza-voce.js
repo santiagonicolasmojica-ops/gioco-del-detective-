@@ -36,7 +36,7 @@ CASI.push({
     },
     {
       id: 'ovile', nome: 'Il prato delle pecore', sfondo: 'ovile',
-      cose: [['trattore', 430, 250, 1.4], ['cancello', 660, 390, 1.65], ['pecora', 330, 485, 1.85], ['latte', 545, 545, 1.05], ['zucca', 120, 540, 1.2], ['fiore', 860, 530, 1.15]],
+      cose: [['trattore', 430, 236, 1.4], ['cancello', 660, 368, 1.65], ['pecora', 330, 485, 1.85], ['latte', 545, 545, 1.05], ['zucca', 120, 540, 1.2], ['fiore', 860, 530, 1.15]],
       indizi: [
         { id: 'cancello', cerca: 'Si apre e si chiude, come una porta. Che cos’è?', gioco: { tipo: 'frase', testo: 'Il contrario di aperto è …', giusta: 'chiuso', altre: ['alto', 'verde'] },
           scopri: 'Sul cancello c’è una penna di Chicco. È entrato qui!' },

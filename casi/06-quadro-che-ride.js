@@ -23,7 +23,7 @@ CASI.push({
     },
     {
       id: 'dinosauri', nome: 'La sala dei dinosauri', sfondo: 'dinosauri',
-      cose: [['dinosauro', 500, 300, 3.1], ['cappello', 800, 550, 1.35], ['osso', 115, 520, 1.35], ['pennello', 270, 590, 1.05], ['scopa', 945, 440, 1.5]],
+      cose: [['dinosauro', 500, 318, 3.1], ['cappello', 800, 550, 1.35], ['osso', 115, 520, 1.35], ['pennello', 270, 555, 1.05], ['scopa', 945, 440, 1.5]],
       indizi: [
         { id: 'dinosauro', cerca: 'Viveva tanto, tanto tempo fa. Era enorme! Che cos’è?', gioco: { tipo: 'battimani' },
           scopri: 'Sotto il dinosauro c’è un’altra goccia sporca. Siamo sulla strada giusta!' },
