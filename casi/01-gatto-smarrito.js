@@ -13,7 +13,7 @@ CASI.push({
   luoghi: [
     {
       id: 'salotto', nome: 'Il salotto', sfondo: 'salotto',
-      cose: [['orologio', 760, 110, 1.15], ['quadro', 560, 170, 1.7], ['finestra', 255, 205, 2.7], ['lampada', 925, 350, 2.4],
+      cose: [['orologio', 760, 110, 1.15], ['quadro', 560, 170, 1.7], ['finestra', 255, 205, 2.7], ['lampada', 925, 309, 1.6],
              ['poltrona', 730, 390, 2.5], ['pianta', 75, 420, 1.7], ['ciotola', 330, 540, 1.2], ['gomitolo', 530, 510, 1.1]],
       indizi: [
         { id: 'ciotola', cerca: 'Briciola ci mangia dentro. È rotonda. Che cos’è?', gioco: { tipo: 'sillabe' },
