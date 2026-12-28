@@ -10,8 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'spiaggia', nome: 'La spiaggia', sfondo: 'spiaggia',
-      cose: [['ombrellone', 130, 385, 2.7], ['secchio', 270, 510, 1.05], ['paletta', 380, 545, 1.05], ['conchiglia', 520, 480, 1.05],
-             ['granchio', 690, 545, 1.35], ['bottiglia', 895, 520, 1.25]],
+      cose: [['ombrellone', 130, 395, 2.7], ['secchio', 270, 520, 1.05], ['paletta', 385, 560, 1.05], ['conchiglia', 520, 500, 1.05], ['granchio', 735, 555, 1.35], ['bottiglia', 900, 540, 1.25]],
       indizi: [
         { id: 'bottiglia', cerca: 'È di vetro. Dentro c’era la mappa. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'botiglia' },
           scopri: 'Sulla bottiglia c’è il disegno di una vecchia nave.' },
@@ -24,8 +23,7 @@ CASI.push({
     },
     {
       id: 'nave', nome: 'La vecchia nave', sfondo: 'nave',
-      cose: [['bandiera', 330, 135, 1.6], ['timone', 805, 340, 1.75], ['pappagallo', 595, 425, 1.55], ['botte', 110, 465, 1.75],
-             ['corda', 290, 560, 1.2], ['secchio', 440, 540, 1.1]],
+      cose: [['bandiera', 500, 155, 1.6], ['timone', 810, 345, 1.75], ['pappagallo', 610, 400, 1.5], ['botte', 110, 465, 1.75], ['corda', 290, 560, 1.2], ['secchio', 440, 545, 1.1]],
       indizi: [
         { id: 'bandiera', cerca: 'Sta in alto. Il vento la muove. Che cos’è?', gioco: { tipo: 'battimani' },
           scopri: 'Sulla bandiera non c’è un teschio: c’è una tartaruga. Che pirata strano!' },
@@ -39,8 +37,7 @@ CASI.push({
     },
     {
       id: 'grotta', nome: 'La grotta', sfondo: 'grotta',
-      cose: [['pipistrello', 420, 175, 1.15], ['baule', 200, 440, 2.1], ['pala', 480, 460, 1.7], ['mappa', 380, 565, 1.1],
-             ['lanterna', 60, 540, 1.1], ['corda', 870, 550, 1.2]],
+      cose: [['pipistrello', 715, 125, 1.15], ['baule', 210, 430, 2.1], ['pala', 510, 440, 1.7], ['mappa', 380, 565, 1.1], ['lanterna', 95, 540, 1.1], ['corda', 925, 470, 1.2]],
       indizi: [
         { id: 'mappa', cerca: 'È un foglio con la strada disegnata. Che cos’è?',
           gioco: { tipo: 'percorso', griglia: [5, 4], via: [0, 0], passi: 'ddggdg', cose: { '3,0': 'palla', '4,1': 'conchiglia', '1,2': 'botte', '0,3': 'granchio', '3,3': 'baule', '4,3': 'bandiera' } },

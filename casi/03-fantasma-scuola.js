@@ -10,8 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'aula', nome: 'L’aula', sfondo: 'aula',
-      cose: [['lavagna', 380, 190, 3], ['zaino', 95, 455, 1.55], ['banco', 600, 435, 2.5], ['quaderno', 600, 362, .95],
-             ['matita', 215, 565, 1], ['gesso', 385, 545, 1]],
+      cose: [['lavagna', 300, 195, 2.8], ['zaino', 95, 465, 1.55], ['banco', 600, 435, 2.5], ['quaderno', 600, 362, .95], ['matita', 215, 570, 1], ['gesso', 385, 550, 1]],
       indizi: [
         { id: 'lavagna', cerca: 'È grande e nera. La maestra ci scrive sopra. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'gn', altre: ['ni', 'gl'] },
           scopri: 'Sulla lavagna ci sono segni bianchi, ma solo in basso. Il fantasma è piccolo!' },
@@ -25,8 +24,7 @@ CASI.push({
     },
     {
       id: 'mensa', nome: 'La mensa', sfondo: 'mensa',
-      cose: [['pentola', 120, 330, 1.7], ['bicchiere', 330, 368, 1], ['insalata', 480, 345, 1.4], ['banana', 625, 372, .9],
-             ['forchetta', 420, 560, 1], ['carota', 630, 545, 1.3]],
+      cose: [['pentola', 145, 280, 1.6], ['bicchiere', 345, 340, 1], ['insalata', 485, 325, 1.4], ['banana', 640, 352, .9], ['forchetta', 420, 565, 1], ['carota', 640, 550, 1.3]],
       indizi: [
         { id: 'carota', cerca: 'È arancione. Cresce sotto terra. Che cos’è?',
           gioco: { tipo: 'conta', figura: 'duecarote', quanti: 4, testo: 'C’erano 6 carote. Ora sono 2. Quante carote mancano?' },
@@ -40,8 +38,7 @@ CASI.push({
     },
     {
       id: 'biblioteca', nome: 'La biblioteca', sfondo: 'biblioteca',
-      cose: [['lampada', 80, 385, 2.4], ['mappamondo', 640, 135, 1.05], ['poltrona', 270, 400, 2.3], ['ombrello', 800, 430, 2.1],
-             ['lenzuolo', 520, 460, 1.7], ['cuscino', 355, 560, 1.05], ['libro', 660, 570, 1]],
+      cose: [['lampada', 80, 385, 2.4], ['mappamondo', 718, 112, 1.05], ['poltrona', 270, 400, 2.3], ['ombrello', 790, 426, 2.1], ['lenzuolo', 530, 460, 1.7], ['cuscino', 355, 565, 1.05], ['libro', 660, 575, 1]],
       indizi: [
         { id: 'lenzuolo', cerca: 'È bianco e grande. Sta sul letto. Che cos’è?',
           gioco: { tipo: 'frase', testo: 'Il lenzuolo è bianco come …', giusta: 'la neve', altre: ['il carbone', 'il prato'] },

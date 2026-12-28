@@ -10,7 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'campeggio', nome: 'Il campeggio', sfondo: 'campeggio',
-      cose: [['tenda', 230, 370, 3], ['zaino', 60, 500, 1.2], ['fuoco', 520, 490, 1.35], ['chitarra', 380, 465, 1.35], ['calzino', 850, 545, 1], ['pentola', 690, 500, 1]],
+      cose: [['tenda', 215, 350, 2.9], ['zaino', 60, 510, 1.2], ['fuoco', 520, 480, 1.35], ['chitarra', 385, 465, 1.35], ['calzino', 860, 550, 1], ['pentola', 700, 495, 1]],
       indizi: [
         { id: 'tenda', cerca: 'È una casetta di stoffa. Ci dormi in campeggio. Che cos’è?', gioco: { tipo: 'rima', giusta: 'merenda', altre: ['tetto', 'letto'] },
           scopri: 'La tenda ha un buchino in basso. Il ladro è molto piccolo!' },
@@ -24,7 +24,7 @@ CASI.push({
     },
     {
       id: 'bosco', nome: 'Il bosco di sera', sfondo: 'bosco',
-      cose: [['gufo', 105, 190, 1.4], ['fungo', 90, 505, 1.15], ['castagna', 240, 500, 1.1], ['ghianda', 385, 560, 1.05], ['pigna', 590, 450, 1], ['lanterna', 940, 555, 1.05]],
+      cose: [['gufo', 185, 145, 1.4], ['fungo', 70, 510, 1.15], ['castagna', 320, 495, 1.1], ['ghianda', 385, 565, 1.05], ['pigna', 560, 450, 1], ['lanterna', 940, 555, 1.05]],
       indizi: [
         { id: 'ghianda', cerca: 'È piccola e ha un cappellino. Cade dalla quercia. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'gh', altre: ['g', 'ch'] },
           scopri: 'Le ghiande sono in fila. Portano a un grande albero!' },
@@ -37,7 +37,7 @@ CASI.push({
     },
     {
       id: 'tana', nome: 'La casa nell’albero', sfondo: 'tana',
-      cose: [['letto', 660, 405, 2.5], ['nocciola', 300, 455, 1.25], ['foglia', 420, 510, 1.15], ['cucchiaio', 160, 510, 1], ['candela', 860, 400, 1.15], ['sedia', 175, 385, 1.3]],
+      cose: [['letto', 620, 400, 2.5], ['nocciola', 330, 460, 1.25], ['foglia', 420, 520, 1.15], ['cucchiaio', 95, 545, 1], ['candela', 870, 375, 1.15], ['sedia', 190, 440, 1.2]],
       indizi: [
         { id: 'foglia', cerca: 'In autunno diventa gialla o rossa e cade. Che cos’è?', gioco: { tipo: 'frase', testo: 'Una foglia, due …', giusta: 'foglie', altre: ['foglia', 'figlie'] },
           scopri: 'Il pavimento è pieno di foglie. Qui dentro si sta al caldo!' },

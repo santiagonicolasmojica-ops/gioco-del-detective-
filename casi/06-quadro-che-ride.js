@@ -10,7 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'quadri', nome: 'La sala dei quadri', sfondo: 'quadri',
-      cose: [['corona', 170, 345, 1.05], ['cornice', 235, 150, 1.35], ['sgabello', 865, 440, 1.5], ['vaso', 730, 480, 1.45], ['scopa', 345, 520, 1.35]],
+      cose: [['corona', 172, 278, 1.05], ['cornice', 200, 140, 1.35], ['sgabello', 915, 445, 1.5], ['vaso', 780, 490, 1.45], ['scopa', 320, 520, 1.35]],
       indizi: [
         { id: 'cornice', cerca: 'È dorata e sta intorno a un quadro. Qui è vuota. Che cos’è?', gioco: { tipo: 'sillabe' },
           scopri: 'Anche questa cornice è pulita e brilla. Prima era piena di polvere!' },
@@ -23,7 +23,7 @@ CASI.push({
     },
     {
       id: 'dinosauri', nome: 'La sala dei dinosauri', sfondo: 'dinosauri',
-      cose: [['dinosauro', 480, 285, 3.1], ['cappello', 810, 480, 1.35], ['osso', 170, 480, 1.35], ['pennello', 260, 560, 1.05], ['scopa', 930, 510, 1.5]],
+      cose: [['dinosauro', 500, 300, 3.1], ['cappello', 800, 550, 1.35], ['osso', 115, 520, 1.35], ['pennello', 270, 590, 1.05], ['scopa', 945, 440, 1.5]],
       indizi: [
         { id: 'dinosauro', cerca: 'Viveva tanto, tanto tempo fa. Era enorme! Che cos’è?', gioco: { tipo: 'battimani' },
           scopri: 'Sotto il dinosauro c’è un’altra goccia sporca. Siamo sulla strada giusta!' },
@@ -38,7 +38,7 @@ CASI.push({
     },
     {
       id: 'laboratorio', nome: 'Il laboratorio', sfondo: 'laboratorio',
-      cose: [['fotografia', 345, 360, 1.15], ['tavolozza', 475, 385, .95], ['occhiali', 620, 398, 1.1], ['spugna', 490, 545, 1.25], ['sgabello', 130, 465, 1.6], ['secchio', 730, 550, 1.2]],
+      cose: [['fotografia', 345, 315, 1.15], ['tavolozza', 480, 340, .95], ['occhiali', 625, 355, 1.1], ['spugna', 490, 560, 1.25], ['sgabello', 140, 480, 1.6], ['secchio', 700, 550, 1.2]],
       indizi: [
         { id: 'occhiali', cerca: 'Li metti sul naso per vedere bene. Che cosa sono?', gioco: { tipo: 'articolo' },
           scopri: 'Sono gli occhiali di Marta. Lei cura i quadri vecchi e rovinati!' },

@@ -43,9 +43,11 @@ I progressi restano nel browser usato.
 
 - `casi/`: un file per caso, solo testi e dati
 - `js/parole.js`: vocabolario con articoli e sillabe
-- `js/disegni.js`: disegni SVG dei casi 1-3
-- `disegni/`: disegni dei casi 4-10, un file per caso (`00-comuni.js` ha persone e cieli)
+- `immagini/`: luoghi, scene delle storie (`scena-*.jpg`) e personaggi (`*.webp`)
+- `js/immagini.js`: funzioni per usare le immagini nei disegni
+- `js/disegni.js`: oggetti in SVG e luoghi dei casi 1-3
+- `disegni/`: oggetti in SVG e luoghi dei casi 4-10, un file per caso (`00-comuni.js` ha persone e cieli)
 - `js/esercizi.js`: i tipi di esercizio
 - `js/gioco.js`: schermate e progressi
 
-Per un nuovo caso copia il file in `casi/`, aggiungi parole e disegni e includilo in `index.html`. Comparirà da solo nel menu della copertina.
+Per un nuovo caso copia il file in `casi/`, aggiungi parole, disegni e immagini e includilo in `index.html`. Comparirà da solo nel menu della copertina.

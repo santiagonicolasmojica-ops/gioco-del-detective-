@@ -10,7 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'osservatorio', nome: 'La torre delle stelle', sfondo: 'osservatorio',
-      cose: [['telescopio', 430, 460, 2.3], ['stella', 105, 385, 1.1], ['mappamondo', 790, 345, 1.05], ['messaggio', 910, 354, 1.05], ['tazza', 850, 555, .95], ['sgabello', 230, 490, 1.35]],
+      cose: [['telescopio', 430, 460, 2.3], ['stella', 790, 200, 1.1], ['mappamondo', 760, 340, 1.05], ['messaggio', 855, 368, .95], ['tazza', 850, 570, .95], ['sgabello', 200, 490, 1.35]],
       indizi: [
         { id: 'telescopio', cerca: 'Ci guardi dentro e vedi le stelle vicine. Che cos’è?', gioco: { tipo: 'sillabe' },
           scopri: 'Con il telescopio si vede bene: la lucina è sulla Luna!' },
@@ -23,7 +23,7 @@ CASI.push({
     },
     {
       id: 'razzo', nome: 'Dentro il razzo', sfondo: 'razzo',
-      cose: [['tuta', 155, 270, 1.5], ['bottone', 500, 338, 1.1], ['leva', 665, 335, .95], ['cintura', 845, 485, 1.15], ['casco', 200, 520, 1.35], ['libro', 420, 580, .85]],
+      cose: [['tuta', 195, 310, 1.5], ['bottone', 440, 338, 1], ['leva', 590, 325, .95], ['cintura', 785, 435, 1.15], ['casco', 200, 520, 1.35], ['libro', 420, 580, .85]],
       indizi: [
         { id: 'casco', cerca: 'L’astronauta lo mette in testa. Che cos’è?', gioco: { tipo: 'iniziale', altre: ['g', 't'] },
           scopri: 'Sulla Luna non c’è aria. Con il casco possiamo respirare!' },
@@ -36,7 +36,7 @@ CASI.push({
     },
     {
       id: 'luna', nome: 'Sulla Luna', sfondo: 'luna',
-      cose: [['roccia', 420, 400, 1.2], ['antenna', 650, 390, 1.7], ['impronta', 330, 530, 1.05], ['torcia', 730, 550, 1.2], ['stella', 420, 130, .6], ['pianeta', 260, 150, .9]],
+      cose: [['roccia', 390, 420, 1.2], ['antenna', 560, 375, 1.6], ['impronta', 330, 540, 1.05], ['torcia', 700, 550, 1.2], ['stella', 420, 130, .6], ['pianeta', 100, 130, .9]],
       indizi: [
         { id: 'impronta', cerca: 'La lasci per terra quando cammini. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'mp', altre: ['np', 'nb'] },
           scopri: 'Questa impronta ha solo tre dita. Non è di una persona!' },
