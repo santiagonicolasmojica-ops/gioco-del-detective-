@@ -10,7 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'stazione', nome: 'La stazione', sfondo: 'stazione',
-      cose: [['lampione', 920, 330, 2.7], ['panchina', 150, 450, 1.8], ['zaino', 110, 420, .95], ['valigia', 420, 520, 1.3], ['biglietto', 605, 550, 1.1], ['fischietto', 785, 540, 1.15]],
+      cose: [['lampione', 920, 330, 2.7], ['panchina', 400, 440, 1.8], ['zaino', 360, 410, .95], ['valigia', 250, 530, 1.3], ['biglietto', 590, 560, 1.1], ['fischietto', 780, 545, 1.15]],
       indizi: [
         { id: 'valigia', cerca: 'La riempi di vestiti prima di partire. Che cos’è?', gioco: { tipo: 'sillabe' },
           scopri: 'È blu, con una stella. È uguale a quella del mago, ma non è la sua!' },
@@ -23,7 +23,7 @@ CASI.push({
     },
     {
       id: 'vagone', nome: 'Il treno della neve', sfondo: 'vagone',
-      cose: [['giornale', 150, 385, .95], ['cuscino', 330, 390, .85], ['sciarpa', 660, 375, 1], ['ghiaccio', 850, 390, 1.05], ['panino', 500, 555, .95], ['tazza', 270, 555, .9]],
+      cose: [['giornale', 165, 395, .95], ['cuscino', 370, 400, .85], ['sciarpa', 640, 390, 1], ['ghiaccio', 830, 395, 1.05], ['panino', 500, 570, .95], ['tazza', 270, 570, .9]],
       indizi: [
         { id: 'sciarpa', cerca: 'La metti al collo quando fa freddo. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'sci', altre: ['chi', 'si'] },
           scopri: 'È una sciarpa corta corta. Il viaggiatore è piccolo!' },
@@ -36,7 +36,7 @@ CASI.push({
     },
     {
       id: 'montagna', nome: 'La montagna', sfondo: 'montagna',
-      cose: [['abete', 420, 370, 1.9], ['abete', 890, 390, 2.3], ['pupazzo', 640, 380, 2.1], ['slitta', 190, 510, 1.7], ['pesce', 770, 555, 1.15], ['palla', 460, 480, .7]],
+      cose: [['abete', 440, 390, 1.8], ['abete', 890, 390, 2.3], ['pupazzo', 640, 380, 2.1], ['slitta', 190, 520, 1.7], ['pesce', 770, 555, 1.15], ['palla', 460, 495, .7]],
       indizi: [
         { id: 'slitta', cerca: 'Scivola sulla neve e ti porta giù. Che cos’è?', gioco: { tipo: 'articolo' },
           scopri: 'Dalla slitta partono delle orme con tre dita. Sono piedi di uccello!' },

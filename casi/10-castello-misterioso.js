@@ -13,7 +13,7 @@ CASI.push({
   luoghi: [
     {
       id: 'cortile', nome: 'Il cortile', sfondo: 'cortile',
-      cose: [['scudo', 285, 340, .95], ['pozzo', 145, 480, 1.65], ['cespuglio', 850, 490, 1.75], ['freccia', 670, 450, 1.25], ['secchio', 300, 540, 1], ['palla', 610, 585, .6]],
+      cose: [['scudo', 330, 340, .9], ['pozzo', 145, 480, 1.65], ['cespuglio', 850, 490, 1.75], ['freccia', 700, 455, 1.25], ['secchio', 290, 550, 1], ['palla', 600, 585, .6]],
       indizi: [
         { id: 'scudo', cerca: 'Il cavaliere lo usa per difendersi. Che cos’è?', gioco: { tipo: 'articolo' },
           scopri: 'Lo scudo è tutto nero di fumo. Che cosa lo ha bruciato?' },
@@ -29,7 +29,7 @@ CASI.push({
     },
     {
       id: 'trono', nome: 'La sala del trono', sfondo: 'trono',
-      cose: [['trono', 500, 375, 1.8], ['armatura', 235, 420, 1.9], ['specchio', 775, 415, 1.65], ['tappeto', 500, 555, 1.9], ['spada', 905, 470, 1.35], ['candela', 75, 480, 1.3]],
+      cose: [['trono', 500, 365, 1.8], ['armatura', 225, 425, 1.9], ['specchio', 780, 420, 1.65], ['tappeto', 500, 560, 1.9], ['spada', 910, 480, 1.35], ['candela', 75, 490, 1.3]],
       indizi: [
         { id: 'trono', cerca: 'È la sedia della regina. Che cos’è?',
           gioco: { tipo: 'memoria', cose: ['corona', 'spada', 'scudo', 'trono'], manca: 'spada', altre: ['chiave', 'pennello'] },
@@ -45,7 +45,7 @@ CASI.push({
     },
     {
       id: 'torre', nome: 'La torre', sfondo: 'torre',
-      cose: [['lanterna', 90, 385, 1.4], ['cuscino', 300, 500, 1.2], ['fumetto', 440, 540, 1.15], ['lente', 590, 545, 1.1], ['squama', 735, 550, 1.1], ['fazzoletto', 185, 555, 1.15], ['mappamondo', 690, 338, .85]],
+      cose: [['lanterna', 55, 465, 1.35], ['cuscino', 320, 490, 1.2], ['fumetto', 440, 550, 1.15], ['lente', 600, 540, 1.1], ['squama', 725, 565, 1.1], ['fazzoletto', 185, 560, 1.15], ['mappamondo', 555, 328, .85]],
       indizi: [
         { id: 'squama', cerca: 'I pesci e i serpenti ne hanno tante. Che cos’è?', gioco: { tipo: 'gruppo', gruppo: 'qu', altre: ['cu', 'q'] },
           scopri: 'È una squama verde, grande e lucida. Non è di un pesce!' },

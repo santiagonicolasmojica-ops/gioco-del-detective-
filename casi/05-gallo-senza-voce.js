@@ -10,7 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'pollaio', nome: 'Il pollaio', sfondo: 'pollaio',
-      cose: [['paglia', 150, 440, 1.7], ['gallina', 395, 440, 1.7], ['cesto', 480, 555, 1.05], ['secchio', 660, 450, 1.05], ['uovo', 270, 570, .7], ['stivale', 930, 545, 1.15]],
+      cose: [['paglia', 150, 450, 1.7], ['gallina', 380, 450, 1.7], ['cesto', 480, 560, 1.05], ['secchio', 650, 465, 1.05], ['uovo', 270, 575, .7], ['stivale', 930, 560, 1]],
       indizi: [
         { id: 'gallina', cerca: 'Fa le uova e dice coccodè. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'galina' },
           scopri: 'La gallina sbadiglia e dice: «Questa notte ho sentito cantare!»' },
@@ -23,7 +23,7 @@ CASI.push({
     },
     {
       id: 'stalla', nome: 'La stalla', sfondo: 'stalla',
-      cose: [['campana', 335, 165, 1.35], ['cavallo', 665, 345, 1.75], ['mucca', 385, 450, 2], ['stivale', 90, 545, 1.1], ['secchio', 560, 560, 1.1], ['zucca', 880, 540, 1.25]],
+      cose: [['campana', 400, 185, 1.35], ['cavallo', 615, 365, 1.75], ['mucca', 400, 450, 2], ['stivale', 90, 565, 1.1], ['secchio', 570, 555, 1.1], ['zucca', 880, 545, 1.25]],
       indizi: [
         { id: 'mucca', cerca: 'Mangia l’erba e dice muuu. Che cos’è?', gioco: { tipo: 'frase', testo: 'Quale animale non vive nella fattoria?', giusta: 'lo squalo', altre: ['la mucca', 'la pecora'] },
           scopri: 'La mucca dice: «Chicco è passato di qui. Cantava piano piano».' },
@@ -36,7 +36,7 @@ CASI.push({
     },
     {
       id: 'ovile', nome: 'Il prato delle pecore', sfondo: 'ovile',
-      cose: [['trattore', 480, 350, 1.5], ['cancello', 650, 415, 1.65], ['pecora', 330, 480, 1.85], ['latte', 545, 540, 1.05], ['zucca', 120, 540, 1.2], ['fiore', 860, 530, 1.15]],
+      cose: [['trattore', 430, 250, 1.4], ['cancello', 660, 390, 1.65], ['pecora', 330, 485, 1.85], ['latte', 545, 545, 1.05], ['zucca', 120, 540, 1.2], ['fiore', 860, 530, 1.15]],
       indizi: [
         { id: 'cancello', cerca: 'Si apre e si chiude, come una porta. Che cos’è?', gioco: { tipo: 'frase', testo: 'Il contrario di aperto è …', giusta: 'chiuso', altre: ['alto', 'verde'] },
           scopri: 'Sul cancello c’è una penna di Chicco. È entrato qui!' },

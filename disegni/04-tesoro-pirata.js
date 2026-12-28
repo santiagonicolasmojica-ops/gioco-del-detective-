@@ -1,5 +1,5 @@
 { // Caso 4: il tesoro del pirata
-const tarta = (x, y, s, c = '#4aa35a', g = '#8a6a34') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 18c-10 6-18 18-12 24 8 4 20-6 26-18zM20 18c-4 12 2 26 12 26s8-16 2-28z" fill="${c}"/><path d="M-44 14l-14 8 16 4z" fill="${c}"/><path d="M34 2c4-22 26-26 34-12 6 12-2 26-16 26H34z" fill="${c}"/><circle cx="54" cy="-6" r="4.500" fill="#23303a"/><circle cx="52.500" cy="-7.500" r="1.600" fill="#fff"/><path d="M52 6c5 3 9 1 11-3" stroke="#23303a" stroke-width="2.500" fill="none" stroke-linecap="round"/><path d="M-46 20c-2-34 18-56 44-56s44 22 42 56c-26 8-60 8-86 0z" fill="${g}"/><path d="M10-34c18 6 32 26 30 54-8 3-14 4-22 5 6-22 4-42-8-59z" fill="#0002"/><path d="M-14-20h22l10 16-10 18h-22l-10-18zM-14-20l-8-10M8-20l8-10M18-4h20M-24-4h-20M-14 14l-4 10M8 14l4 10" fill="none" stroke="#fff5" stroke-width="4" stroke-linejoin="round"/></g>`;
+const tarta = (x, y, s) => foto('tartaruga', x, y + 44 * s, s);
 const nilo = (x, y, s) => persona(x, y, s, PERSONE.nilo);
 Object.assign(D, {
   tartaruga: `${ombra(42, 50, 5)}${tarta(-6, 0, 1)}`,
@@ -20,22 +20,14 @@ Object.assign(D, {
 });
 const onda = (y, c, f = 0) => { let d = `M-40 ${y}`; for (let i = 0; i < 14; i++) d += `q20 ${i % 2 ^ f ? 14 : -14} 80 0`; return `<path d="${d}V620H-40z" fill="${c}"/>`; };
 Object.assign(SFONDI, {
-  spiaggia: `${cielo('sp', '#4db8e8', '#fdf0cf')}${nube(420, 80)}${nube(700, 130, .7)}<path d="M560 330c40-60 100-70 150-30 50-30 110-10 130 30z" fill="#5fae7a"/>${onda(330, '#2f9fc4')}${onda(370, '#54bcd6', 1)}${onda(410, '#8bdbe0')}
-    <g transform="translate(860 300)"><path d="M-90 10H90L64 56H-64z" fill="#8a4f24"/><path d="M20 10h70L64 56H26z" fill="#6a3b1c"/><path d="M0 10V-130" stroke="#5a3520" stroke-width="9"/><path d="M8-120c50 20 60 60 54 110H8z" fill="#fff"/><path d="M-8-100c-40 24-46 50-44 90h44z" fill="#e4dbe6"/><path d="M0-130l-34 12 34 12z" fill="#23303a"/></g>
-    <path d="M-10 460c200-50 500 10 1020-40v210H-10z" fill="#fff4d4"/><path d="M-10 476c200-50 500 10 1020-40v200H-10z" fill="#f3d38e"/><path d="M0 570c300-30 500 30 1000-10v60H0z" fill="#e8c173"/><g fill="#d9ab58"><circle cx="160" cy="520" r="4"/><circle cx="560" cy="500" r="4"/><circle cx="900" cy="560" r="4"/><circle cx="700" cy="600" r="4"/><circle cx="330" cy="596" r="4"/></g><g transform="translate(598 512) rotate(20) scale(.5)">${D.piuma.replaceAll('#58b4e6', '#e8394a')}</g>`,
-  nave: `${cielo('na', '#ff9e6d', '#ffe3a8')}<circle cx="190" cy="250" r="60" fill="#fff2bf"/>${nube(760, 90, .8, '#ffd0ae')}${onda(330, '#2d7f9c')}${onda(362, '#3f9cb5', 1)}
-    <path d="M500 0h34v470h-34z" fill="#8a5228"/><path d="M520 0h14v470h-14z" fill="#6a3b1c"/><path d="M230 40h580" stroke="#7a4320" stroke-width="16" stroke-linecap="round"/><path d="M250 46h530c-26 70-26 130 0 190-170-24-360-24-530 0 26-60 26-120 0-190z" fill="#fff3df"/><path d="M640 46h140c-26 70-26 130 0 190-50-7-90-12-140-15 20-60 20-120 0-175z" fill="#e8d3b0"/>
-    <path d="M0 390h1000v26H0z" fill="#a5662f"/>${[...Array(17)].map((_, i) => `<path d="M${20 + i * 60} 414v52" stroke="#a5662f" stroke-width="14"/>`).join('')}${assi(460, 620, 54, '#c98a4c', '#a86c34')}
-    <path d="M770 395h90l14 145H756z" fill="#8a4f24"/><path d="M830 395h30l14 145h-40z" fill="#6a3b1c"/>`,
-  grotta: `<rect width="1000" height="620" fill="#4d4364"/><path d="M0 0h1000v620H0z" fill="#574c70"/><path d="M640 470c-20-190 40-330 170-340s190 130 190 340z" fill="#8fdcf2"/><path d="M640 400h360v80H640z" fill="#3fa5c4"/><path d="M640 420q30-10 60 0t60 0 60 0 60 0 60 0 60 0" stroke="#bfeef5" stroke-width="5" fill="none"/><circle cx="890" cy="220" r="34" fill="#fff2bf"/>
-    <path d="M600 480c-30-200 30-390 220-390 120 0 180 80 180 140V0H560z" fill="#463c5c"/><path d="M640 480c-20-190 40-340 170-350" fill="none" stroke="#6d6188" stroke-width="12"/>
-    <path d="M0 0h1000v40l-60 14-30-10-40 60-40-60-120 10-44 90-46-92-120 10-40 60-44-62-120 16-46 100-50-104-100 6-36 60-40-60-24 4z" fill="#3a314e"/><path d="M0 200c60 40 60 180 20 280H0z" fill="#463c5c"/>
-    <path d="M0 470c260-50 640-20 1000-10v160H0z" fill="#e2bd78"/><path d="M0 560c300-30 600 20 1000-10v70H0z" fill="#cfa45c"/><ellipse cx="640" cy="545" rx="130" ry="26" fill="#b98a44"/><ellipse cx="640" cy="550" rx="104" ry="17" fill="#94692e"/><path d="M520 540c30-34 60-30 84-14-20 20-60 26-84 14z" fill="#f0d090"/>`,
+  spiaggia: `<image href="${IMG}spiaggia.jpg" y="-20" width="1000" height="667"/><g transform="translate(600 535) rotate(20) scale(.5)">${D.piuma.replaceAll('#58b4e6', '#e8394a')}</g>`,
+  nave: `<image href="${IMG}nave.jpg" y="-30" width="1000" height="667"/><path d="M770 395h90l14 160H756z" fill="#8a4f24" stroke="#4a2814" stroke-width="3"/><path d="M830 395h30l14 160h-40z" fill="#6a3b1c"/>`,
+  grotta: `<image href="${IMG}grotta.jpg" y="-47" width="1000" height="667"/>`,
 });
 Object.assign(FIGURE, {
-  nilo: svg(nilo(0, 0, 1), '-90 -200 180 200'),
-  messaggio: svg(`<rect x="-150" y="-100" width="300" height="200" fill="#8bdbe0"/><path d="M-150 40q25-14 50 0t50 0 50 0 50 0 50 0 50 0v70h-300z" fill="#2f9fc4"/><g transform="translate(-62 18) scale(1.25)">${D.bottiglia}</g><g transform="translate(74 -20) rotate(6) scale(1.15)">${D.mappa}</g>`, '-150 -100 300 200'),
-  tartarughe: `<svg viewBox="100 70 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tante piccole tartarughe sulla spiaggia">${SFONDI.spiaggia}
+  nilo: svg(nilo(0, 0, 1), riquadro('nilo')),
+  messaggio: scena('bottiglia', 'Una bottiglia e una mappa del tesoro nel mare'),
+  tartarughe: `<svg viewBox="100 70 800 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tante piccole tartarughe sulla spiaggia">${soloFoto(SFONDI.spiaggia)}
     ${nilo(740, 500, 1.45)}${topo(255, 500, 1.4)}<ellipse cx="500" cy="490" rx="120" ry="28" fill="#c79a4c"/><ellipse cx="500" cy="494" rx="98" ry="19" fill="#9c7030"/>${[[440, 486], [476, 478], [516, 484], [552, 480], [496, 494]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="19" ry="23" fill="#fff"/><path d="M${x + 6} ${y - 21}c14 6 16 36 2 42 4-14 4-30-2-42z" fill="#dfe5ee"/>`).join('')}<path d="M424 482l8-7 7 8 8-8 9 6" fill="none" stroke="#9db4c0" stroke-width="3"/>
     ${tarta(500, 446, .85)}${[[380, 545, .7, '#6fc07a'], [470, 562, .75, '#4aa35a'], [570, 545, .7, '#59b5a0'], [650, 565, .75, '#6fc07a'], [560, 590, .6, '#4aa35a']].map(([x, y, s, c]) => tarta(x, y, s, c, '#a5803f')).join('')}</svg>`,
 });

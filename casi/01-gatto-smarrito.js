@@ -27,8 +27,7 @@ CASI.push({
     },
     {
       id: 'giardino', nome: 'Il giardino', sfondo: 'giardino',
-      cose: [['sole', 110, 90, 1.2], ['albero', 730, 270, 4.6], ['scala', 610, 395, 2.5], ['orme', 375, 485, 1.9],
-             ['fiore', 75, 500, 1.4], ['piuma', 215, 550, 1.05], ['palla', 545, 565, .85], ['fungo', 905, 545, 1.2]],
+      cose: [['sole', 110, 90, 1.2], ['albero', 730, 270, 4.6], ['scala', 610, 395, 2.5], ['orme', 375, 485, 1.9], ['fiore', 75, 500, 1.4], ['piuma', 235, 550, 1.05], ['palla', 545, 565, .85], ['fungo', 905, 545, 1.2]],
       indizi: [
         { id: 'orme', cerca: 'Briciola le lascia quando cammina. Che cosa sono?', gioco: { tipo: 'conta', quanti: 6, testo: 'Quante orme vedi?' },
           scopri: 'Le orme vanno verso il grande albero.' },
@@ -41,8 +40,7 @@ CASI.push({
     },
     {
       id: 'casetta', nome: 'La casetta sull’albero', sfondo: 'casetta',
-      cose: [['lanterna', 330, 115, 1.5], ['scatola', 560, 465, 1.45], ['libro', 610, 292, 1.1], ['coperta', 165, 480, 1.9],
-             ['zaino', 880, 450, 1.9], ['secchio', 365, 530, 1.15], ['collare', 725, 565, 1.0]],
+      cose: [['lanterna', 530, 155, 1.3], ['scatola', 475, 480, 1.45], ['libro', 690, 318, 1.05], ['coperta', 165, 480, 1.9], ['zaino', 910, 460, 1.8], ['secchio', 325, 555, 1.15], ['collare', 725, 560, 1]],
       indizi: [
         { id: 'collare', cerca: 'Briciola lo porta al collo. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'colare' },
           scopri: 'Sul collare c’è una B. È di Briciola!' },

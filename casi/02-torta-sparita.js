@@ -10,8 +10,7 @@ CASI.push({
   luoghi: [
     {
       id: 'cucina', nome: 'La pasticceria', sfondo: 'cucina',
-      cose: [['forno', 130, 425, 2.4], ['tazza', 330, 128, .95], ['uovo', 340, 312, .72], ['piatto', 475, 312, 1.15], ['mela', 610, 308, .78],
-             ['chiave', 712, 210, 1.05], ['farina', 640, 500, 1.6]],
+      cose: [['forno', 125, 435, 2.4], ['tazza', 320, 305, .95], ['uovo', 405, 325, .72], ['piatto', 505, 325, 1.15], ['mela', 625, 320, .78], ['chiave', 625, 200, 1.05], ['farina', 640, 510, 1.6]],
       indizi: [
         { id: 'piatto', cerca: 'È rotondo. Ci metti sopra il cibo. Che cos’è?', gioco: { tipo: 'doppie', sbagliata: 'piato' },
           scopri: 'Il piatto è vuoto. Ci sono solo le briciole!' },
@@ -24,8 +23,7 @@ CASI.push({
     },
     {
       id: 'strada', nome: 'La strada', sfondo: 'strada',
-      cose: [['semaforo', 75, 345, 2.2], ['panchina', 330, 405, 1.9], ['bici', 790, 415, 2.1], ['gatto', 175, 535, 1.2],
-             ['nastro', 430, 555, 1.15], ['guanto', 610, 535, 1.05]],
+      cose: [['semaforo', 65, 385, 2.2], ['panchina', 235, 440, 1.8], ['bici', 850, 440, 2], ['gatto', 170, 545, 1.2], ['nastro', 430, 565, 1.15], ['guanto', 620, 555, 1.05]],
       indizi: [
         { id: 'nastro', cerca: 'È lungo e rosso. Serve per fare i fiocchi. Che cos’è?',
           gioco: { tipo: 'frase', testo: 'Quale parola comincia come nastro?', giusta: 'nave', altre: ['mare', 'pane'] },
@@ -41,8 +39,7 @@ CASI.push({
     },
     {
       id: 'sala', nome: 'La sala delle feste', sfondo: 'sala',
-      cose: [['ragno', 300, 170, 1.05], ['palloncino', 700, 200, 2.1], ['sedia', 520, 410, 2], ['candela', 235, 335, 1.25],
-             ['tamburo', 370, 540, 1.25], ['regalo', 800, 490, 1.8]],
+      cose: [['ragno', 300, 190, 1.05], ['palloncino', 700, 220, 2.1], ['sedia', 540, 420, 2], ['candela', 235, 282, 1.25], ['tamburo', 400, 540, 1.25], ['regalo', 800, 490, 1.8]],
       indizi: [
         { id: 'palloncino', cerca: 'È pieno d’aria e vola in alto. Che cos’è?', gioco: { tipo: 'battimani' },
           scopri: 'Un palloncino! Qui qualcuno prepara una festa.' },
