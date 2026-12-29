@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Archivio delle idee</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@700;900&display=swap">
+<link rel="stylesheet" href="css/gioco.css">
+<link rel="stylesheet" href="css/idee.css">
+</head>
+<body>
+<header>
+  <h1>Archivio delle idee</h1>
+  <nav>
+    <button id="scarica">Scarica archivio</button>
+    <button id="carica">Carica archivio</button>
+    <input id="file" type="file" accept=".js,.json" hidden>
+  </nav>
+</header>
+<main class="archivio">
+  <div class="filtri">
+    <button id="nuova" class="vai">Nuova idea</button>
+    <input id="cerca" type="search" placeholder="Cerca una parola" aria-label="Cerca una parola">
+    <select id="f-tipo" aria-label="Tipo"></select>
+    <select id="f-stato" aria-label="Stato"></select>
+  </div>
+  <p id="esito" role="status"></p>
+  <ul id="lista"></ul>
+</main>
+<dialog id="scheda" aria-labelledby="scheda-titolo">
+  <form id="modulo">
+    <h2 id="scheda-titolo"></h2>
+    <label>Titolo<input name="titolo" required maxlength="120"></label>
+    <label>L’idea<textarea name="idea" rows="3" placeholder="Che cosa succede di strano?"></textarea></label>
+    <label>La sorpresa<textarea name="sorpresa" rows="2" placeholder="Qual è la verità?"></textarea></label>
+    <label>Perché funziona<textarea name="perche" rows="2"></textarea></label>
+    <div class="tre-campi">
+      <label>Tipo<select name="tipo"></select></label>
+      <label>Stato<select name="stato"></select></label>
+      <label>Voto<select name="voto"></select></label>
+    </div>
+    <label>Luoghi<input name="luoghi" placeholder="Faro, porto, barca"></label>
+    <label>Etichette, separate da virgole<input name="etichette" placeholder="mare, amicizia"></label>
+    <label>Note<textarea name="note" rows="2"></textarea></label>
+    <div class="fila">
+      <button class="vai">Salva idea</button>
+      <button type="button" id="annulla">Annulla</button>
+      <button type="button" id="elimina">Elimina idea</button>
+    </div>
+  </form>
+</dialog>
+<script src="idee/archivio.js"></script>
+<script src="js/idee.js"></script>
+</body>
+</html>

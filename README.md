@@ -39,8 +39,15 @@ La **Palestra** propone 8 esercizi a sorpresa con tutte le parole del gioco.
 
 I progressi restano nel browser usato.
 
+## Archivio delle idee
+
+`idee.html` è una pagina per chi scrive i casi: raccoglie idee narrative con sorpresa, luoghi, etichette, voto e stato. Contiene già le idee dei dieci casi.
+
+Quello che scrivi resta nel browser usato. Per conservarlo, o per passarlo a un altro dispositivo, premi **Scarica archivio**; con **Carica archivio** le idee del file si aggiungono a quelle presenti. Per pubblicarle con il gioco, metti il file scaricato al posto di `idee/archivio.js`.
+
 ## Struttura
 
+- `idee.html`, `js/idee.js`, `css/idee.css`, `idee/archivio.js`: archivio delle idee
 - `casi/`: un file per caso, solo testi e dati
 - `js/parole.js`: vocabolario con articoli e sillabe
 - `immagini/`: luoghi, scene delle storie (`scena-*.jpg`) e personaggi (`*.webp`)
